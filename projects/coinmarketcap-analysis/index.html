@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>CoinMarketCap Cryptocurrency Market Analysis — Miras Kassymuly</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="../../index.html">Miras Kassymuly</a>
+    <div class="container-narrow nav-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">MK</span>
+        <span>Miras Kassymuly</span>
+      </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="../../index.html#projects">&larr; All Projects</a></li>
@@ -23,7 +27,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container-narrow">
     <div class="project-header">
       <a class="back-link" href="../../index.html">&larr; Back to Portfolio</a>
       <div class="eyebrow">Project 1 &middot; Exploratory Data Analysis</div>
@@ -32,6 +36,16 @@
         Investigating market capitalization, 24-hour trading volume, category dominance, and liquidity
         ratios across thousands of publicly listed cryptocurrencies.
       </p>
+
+      <div class="pipeline-strip" aria-label="Project pipeline stages">
+        <span class="pipeline-step">1. CoinMarketCap API</span>
+        <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+        <span class="pipeline-step">2. Cleaning &amp; Filtering</span>
+        <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+        <span class="pipeline-step active-role">3. EDA &amp; Correlations (My Role)</span>
+        <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+        <span class="pipeline-step active-role">4. Visual Reporting (My Role)</span>
+      </div>
 
       <div class="team-box">
         <strong>Teammates &amp; My Role:</strong> Team project completed with Almat and Yessenzhan
@@ -156,8 +170,9 @@
   </main>
 
   <footer>
-    <div class="container">
+    <div class="container-narrow footer-inner">
       <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
+      <span>Next: <a href="../myanimelist-rating-prediction/index.html">MyAnimeList Rating Prediction &rarr;</a></span>
     </div>
   </footer>
   <script src="../../assets/lightbox.js" defer></script>
