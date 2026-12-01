@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="dark" />
   <script>
     try {
       document.querySelector('meta[name="color-scheme"]').content =
-        localStorage.getItem('color-scheme') ?? 'light dark';
+        localStorage.getItem('color-scheme') === 'light' ? 'light' : 'dark';
     } catch {}
   </script>
   <title>CoinMarketCap Cryptocurrency Market Analysis — Miras Kassymuly</title>
@@ -20,10 +20,11 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container-narrow nav-inner">
       <a class="brand" href="../../index.html">
