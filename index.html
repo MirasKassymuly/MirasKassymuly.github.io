@@ -4,8 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
   <title>Miras Kassymuly — Data Science Portfolio</title>
   <meta name="description" content="Data Science portfolio of Miras Kassymuly, 3rd-year student at SDU. Projects in data wrangling, feature engineering, exploratory analysis, and predictive modeling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Miras Kassymuly — Data Science Portfolio" />
+  <meta property="og:description" content="End-to-end projects in data wrangling, feature engineering, exploratory analysis, and regression modeling (CatBoost, Random Forest, Ridge)." />
+  <meta property="og:url" content="https://miraskassymuly.github.io/" />
+  <meta property="og:image" content="https://miraskassymuly.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Miras Kassymuly — Data Science Portfolio" />
+  <meta name="twitter:description" content="End-to-end projects in data wrangling, feature engineering, exploratory analysis, and regression modeling." />
+  <meta name="twitter:image" content="https://miraskassymuly.github.io/assets/og-card.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,16 +34,22 @@
     <div class="container nav-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">MK</span>
-        <span>Miras Kassymuly</span>
+        <span class="brand-text">Miras Kassymuly</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-when-light"><span class="sr-only">Switch to </span>Dark<span class="sr-only"> theme</span></span>
+          <span class="theme-when-dark"><span class="sr-only">Switch to </span>Light<span class="sr-only"> theme</span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -48,13 +71,13 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore 3 Case Studies</a>
             <a class="btn" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn" href="mailto:miraskasym27@gmail.com">miraskasym27@gmail.com</a>
+            <button type="button" class="btn" data-copy-email="miraskasym27@gmail.com">Copy email</button>
           </div>
         </div>
 
         <aside class="profile-card" aria-label="Portfolio summary">
           <div class="profile-top">
-            <img class="avatar" src="https://avatars.githubusercontent.com/u/239956608?v=4" alt="Miras Kassymuly GitHub avatar" width="56" height="56" />
+            <img class="avatar" src="assets/avatar.jpg" alt="Miras Kassymuly avatar" width="56" height="56" />
             <div>
               <div class="profile-name">Miras Kassymuly</div>
               <div class="profile-role">3rd-Year Student &middot; SDU University</div>
@@ -119,14 +142,14 @@
             </div>
           </div>
           <a class="project-thumb" href="projects/ozon-price-prediction/index.html" aria-label="View OZON Electronics Price Prediction case study">
-            <img src="assets/plots/ozon_catboost_tablets.png" alt="CatBoost actual vs predicted tablet prices in KZT and top-15 feature importances" loading="lazy" />
+            <img src="assets/plots/ozon_catboost_tablets.png" alt="CatBoost actual vs predicted tablet prices in KZT and top-15 feature importances" width="1589" height="590" fetchpriority="high" />
           </a>
         </article>
 
         <!-- Card 2: MyAnimeList -->
         <article class="project-card">
           <a class="project-thumb" href="projects/myanimelist-rating-prediction/index.html" aria-label="View MyAnimeList Rating Prediction case study">
-            <img src="assets/plots/anime_actual_vs_predicted.png" alt="Random Forest actual vs predicted MyAnimeList ratings on the 1-10 scale" loading="lazy" />
+            <img src="assets/plots/anime_actual_vs_predicted.png" alt="Random Forest actual vs predicted MyAnimeList ratings on the 1-10 scale" width="855" height="547" loading="lazy" />
           </a>
           <div class="project-body">
             <div class="project-meta">
@@ -154,7 +177,7 @@
         <!-- Card 3: CoinMarketCap -->
         <article class="project-card">
           <a class="project-thumb" href="projects/coinmarketcap-analysis/index.html" aria-label="View CoinMarketCap Cryptocurrency Market Analysis case study">
-            <img src="assets/plots/crypto_market_cap_vs_volume.png" alt="Log-log scatter plot of cryptocurrency market cap versus 24-hour trading volume in USD" loading="lazy" />
+            <img src="assets/plots/crypto_market_cap_vs_volume.png" alt="Log-log scatter plot of cryptocurrency market cap versus 24-hour trading volume in USD" width="866" height="559" loading="lazy" />
           </a>
           <div class="project-body">
             <div class="project-meta">
@@ -181,6 +204,42 @@
       </div>
     </section>
 
+    <section id="side-project">
+      <div class="section-head">
+        <div>
+          <h2>Interactive side project</h2>
+          <p class="section-sub">Client-side image processing and computer-vision tooling built alongside Data Science coursework.</p>
+        </div>
+      </div>
+
+      <article class="project-card featured">
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">Interactive Web App &middot; Image Processing</span>
+            <span class="project-kpi">60 FPS &middot; Sobel Edge</span>
+          </div>
+          <h3><a href="projects/ascii-studio/index.html">ASCII Studio &mdash; Real-Time Image &amp; Video Filter</a></h3>
+          <p class="project-summary">
+            Browser-based studio that converts images, video streams, and live webcam feeds into
+            strict 7-bit ASCII art using luminance ramps, linear alpha compositing, CRT phosphor
+            palettes, and 3&times;3 Sobel gradient orientation mapping (<code>/ \ | -</code>).
+          </p>
+          <div class="project-tech">
+            <span class="tech-chip">TypeScript</span>
+            <span class="tech-chip">HTML5 Canvas</span>
+            <span class="tech-chip">Sobel Operator</span>
+            <span class="tech-chip">Vitest</span>
+          </div>
+          <div class="project-links">
+            <a href="projects/ascii-studio/index.html">Launch live app &rarr;</a>
+          </div>
+        </div>
+        <a class="project-thumb dark-thumb" href="projects/ascii-studio/index.html" aria-label="Launch ASCII Studio live interactive application">
+          <img src="assets/plots/ascii_studio_preview.png" alt="ASCII Studio interface rendering an orbital sphere in colored ASCII characters" width="960" height="540" loading="lazy" />
+        </a>
+      </article>
+    </section>
+
     <section id="skills">
       <div class="section-head">
         <div>
@@ -193,7 +252,7 @@
         <div class="skill-group">
           <div class="skill-group-title">Core &amp; Engineering</div>
           <ul class="skill-list">
-            <li>Python</li>
+            <li>Python &amp; TypeScript</li>
             <li>pandas &amp; NumPy</li>
             <li>Web Scraping &amp; REST APIs</li>
             <li>Git &amp; GitHub Workflows</li>
@@ -258,6 +317,7 @@
         </div>
         <div class="contact-links">
           <a class="btn btn-primary" href="mailto:miraskasym27@gmail.com">miraskasym27@gmail.com</a>
+          <button type="button" class="btn" data-copy-email="miraskasym27@gmail.com">Copy email</button>
           <a class="btn" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">github.com/MirasKassymuly</a>
         </div>
       </div>
@@ -270,5 +330,6 @@
       <span>Built for SDS 307: Modern Regression Analysis</span>
     </div>
   </footer>
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

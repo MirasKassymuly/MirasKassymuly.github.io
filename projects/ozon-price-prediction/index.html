@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
   <title>OZON Electronics Marketplace Price Prediction — Miras Kassymuly</title>
+  <meta name="description" content="Multi-category feature engineering and Ridge vs. CatBoost price prediction across 16,311 laptop, smartphone, and tablet listings from OZON." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="OZON Electronics Marketplace Price Prediction — Miras Kassymuly" />
+  <meta property="og:description" content="Multi-category feature engineering and CatBoost price modeling (Test R² = 0.74) across 16,311 OZON listings." />
+  <meta property="og:image" content="https://miraskassymuly.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,14 +28,20 @@
     <div class="container-narrow nav-inner">
       <a class="brand" href="../../index.html">
         <span class="brand-mark" aria-hidden="true">MK</span>
-        <span>Miras Kassymuly</span>
+        <span class="brand-text">Miras Kassymuly</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="../../index.html#projects">&larr; All Projects</a></li>
-          <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../../index.html#projects">&larr; All Projects</a></li>
+            <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-when-light"><span class="sr-only">Switch to </span>Dark<span class="sr-only"> theme</span></span>
+          <span class="theme-when-dark"><span class="sr-only">Switch to </span>Light<span class="sr-only"> theme</span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -153,7 +171,7 @@
 
       <figure class="figure-card">
         <button type="button" class="figure-trigger" data-open-lightbox="plotLightbox" aria-label="Expand Figure 1 in full-size dialog">
-          <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Side-by-side plot of CatBoost actual versus predicted tablet prices in millions of KZT and top-15 feature importances" />
+          <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Side-by-side plot of CatBoost actual versus predicted tablet prices in millions of KZT and top-15 feature importances" width="1589" height="590" />
         </button>
         <div class="figure-footer">
           <figcaption class="figure-caption">
@@ -170,7 +188,7 @@
           <span id="lightboxTitle" class="lightbox-title">Figure 1 &mdash; CatBoost Tablet Price Predictions (1e6 KZT) &amp; Top-15 Feature Importances</span>
           <form method="dialog"><button type="submit" class="btn expand-btn">Close</button></form>
         </div>
-        <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Full-size side-by-side plot of CatBoost actual versus predicted tablet prices and top-15 feature importances" />
+        <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Full-size side-by-side plot of CatBoost actual versus predicted tablet prices and top-15 feature importances" width="1589" height="590" loading="lazy" />
       </dialog>
     </div>
 
@@ -192,6 +210,7 @@
       <span>Next: <a href="../coinmarketcap-analysis/index.html">CoinMarketCap Market Analysis &rarr;</a></span>
     </div>
   </footer>
+  <script src="../../assets/site.js" defer></script>
   <script src="../../assets/lightbox.js" defer></script>
 </body>
 </html>

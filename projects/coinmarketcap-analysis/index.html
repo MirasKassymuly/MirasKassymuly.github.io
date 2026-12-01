@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
   <title>CoinMarketCap Cryptocurrency Market Analysis — Miras Kassymuly</title>
+  <meta name="description" content="Exploratory data analysis, log-scaled market-cap-to-volume correlation (r = 0.631), and liquidity ratios across 3,564 cryptocurrencies." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CoinMarketCap Cryptocurrency Market Analysis — Miras Kassymuly" />
+  <meta property="og:description" content="Exploratory data analysis and correlation study (r = 0.631) across 3,564 cleaned cryptocurrencies from CoinMarketCap." />
+  <meta property="og:image" content="https://miraskassymuly.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,14 +28,20 @@
     <div class="container-narrow nav-inner">
       <a class="brand" href="../../index.html">
         <span class="brand-mark" aria-hidden="true">MK</span>
-        <span>Miras Kassymuly</span>
+        <span class="brand-text">Miras Kassymuly</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="../../index.html#projects">&larr; All Projects</a></li>
-          <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../../index.html#projects">&larr; All Projects</a></li>
+            <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-when-light"><span class="sr-only">Switch to </span>Dark<span class="sr-only"> theme</span></span>
+          <span class="theme-when-dark"><span class="sr-only">Switch to </span>Light<span class="sr-only"> theme</span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -137,7 +155,7 @@
 
       <figure class="figure-card">
         <button type="button" class="figure-trigger" data-open-lightbox="plotLightbox" aria-label="Expand Figure 1 in full-size dialog">
-          <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale) across 3,564 cryptocurrencies" />
+          <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale) across 3,564 cryptocurrencies" width="866" height="559" />
         </button>
         <div class="figure-footer">
           <figcaption class="figure-caption">
@@ -154,7 +172,7 @@
           <span id="lightboxTitle" class="lightbox-title">Figure 1 &mdash; Market Cap vs. 24h Trading Volume (USD, log scale)</span>
           <form method="dialog"><button type="submit" class="btn expand-btn">Close</button></form>
         </div>
-        <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Full-size scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale)" />
+        <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Full-size scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale)" width="866" height="559" loading="lazy" />
       </dialog>
     </div>
 
@@ -175,6 +193,7 @@
       <span>Next: <a href="../myanimelist-rating-prediction/index.html">MyAnimeList Rating Prediction &rarr;</a></span>
     </div>
   </footer>
+  <script src="../../assets/site.js" defer></script>
   <script src="../../assets/lightbox.js" defer></script>
 </body>
 </html>
