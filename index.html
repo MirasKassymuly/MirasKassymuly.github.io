@@ -11,10 +11,10 @@
     } catch {}
   </script>
   <title>Miras Kassymuly — Data Science Portfolio</title>
-  <meta name="description" content="Data Science portfolio of Miras Kassymuly, 3rd-year student at SDU. Projects in data wrangling, feature engineering, exploratory analysis, and predictive modeling." />
+  <meta name="description" content="Data Science portfolio of Miras Kassymuly, 3rd-year Statistics and Data Science student at SDU University. Projects in feature engineering, exploratory analysis, and regression modeling." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Miras Kassymuly — Data Science Portfolio" />
-  <meta property="og:description" content="End-to-end projects in data wrangling, feature engineering, exploratory analysis, and regression modeling (CatBoost, Random Forest, Ridge)." />
+  <meta property="og:description" content="Applied Data Science &amp; Python engineering — feature engineering, regression modeling (CatBoost, Random Forest, Ridge), and interactive tools." />
   <meta property="og:url" content="https://miraskassymuly.github.io/" />
   <meta property="og:image" content="https://miraskassymuly.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -61,12 +61,13 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Data Science Portfolio
           </div>
-          <h1>Turning messy real-world data into clean predictive models.</h1>
+          <h1>Applied Data Science &amp; Python engineering &mdash; from raw data to working models.</h1>
           <p class="hero-intro">
-            I am <strong>Miras Kassymuly</strong>, a 3rd-year undergraduate at SDU focused on
-            feature engineering, exploratory analysis, and statistical regression modeling.
-            Alongside university coursework, I am building software engineering depth through a
-            Python Development course supported by Tech Orda.
+            I am <strong>Miras Kassymuly</strong>, a 3rd-year <strong>Statistics and Data Science</strong>
+            undergraduate at SDU University focused on feature engineering, exploratory analysis, and
+            statistical regression modeling. Alongside university coursework and a Tech Orda Python
+            Development course, I am interested in hardware and recently joined
+            <strong>RoboticLab</strong>, where I am starting hands-on robotics training.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore 3 Case Studies</a>
@@ -80,7 +81,7 @@
             <img class="avatar" src="assets/avatar.jpg" alt="Miras Kassymuly avatar" width="56" height="56" />
             <div>
               <div class="profile-name">Miras Kassymuly</div>
-              <div class="profile-role">3rd-Year Student &middot; SDU University</div>
+              <div class="profile-role">3rd-Year Statistics &amp; Data Science &middot; SDU University</div>
             </div>
           </div>
 
@@ -102,6 +103,7 @@
           <div class="profile-focus">
             <span><strong>Core focus:</strong> Feature engineering &amp; regression</span>
             <span><strong>Current training:</strong> Tech Orda Python Development</span>
+            <span><strong>Lab:</strong> RoboticLab (Hardware &amp; Robotics)</span>
           </div>
         </aside>
       </div>
@@ -126,8 +128,8 @@
             <h3><a href="projects/ozon-price-prediction/index.html">OZON Electronics Marketplace Price Prediction</a></h3>
             <p class="project-summary">
               Engineered hardware, screen-resolution, and discount features across 16,311 laptop,
-              smartphone, and tablet listings scraped from OZON, then compared Ridge Regression
-              against CatBoost after strictly removing target-leaking price proxies.
+              smartphone, and tablet listings from OZON. After strictly removing target-leaking
+              price proxies, CatBoost lifted tablet test R&sup2; from 0.38 (Ridge) to 0.74.
             </p>
             <div class="project-tech">
               <span class="tech-chip">16,311 listings</span>
@@ -186,8 +188,9 @@
             </div>
             <h3><a href="projects/coinmarketcap-analysis/index.html">CoinMarketCap Cryptocurrency Market Analysis</a></h3>
             <p class="project-summary">
-              Cleaned 9,010 raw API listings down to 3,564 valid tokens to analyze ecosystem
-              dominance, log-scaled market-cap-to-volume correlation, and category liquidity ratios.
+              Cleaned 9,010 raw listings down to 3,564 valid tokens to analyze ecosystem dominance
+              and liquidity ratios&mdash;showing that market cap tracks 24h volume strongly
+              (r = 0.631), while unit token price has no link to liquidity (r = &minus;0.001).
             </p>
             <div class="project-tech">
               <span class="tech-chip">3,564 tokens</span>
@@ -220,9 +223,9 @@
           </div>
           <h3><a href="projects/ascii-studio/index.html">ASCII Studio &mdash; Real-Time Image &amp; Video Filter</a></h3>
           <p class="project-summary">
-            Browser-based studio that converts images, video streams, and live webcam feeds into
-            strict 7-bit ASCII art using luminance ramps, linear alpha compositing, CRT phosphor
-            palettes, and 3&times;3 Sobel gradient orientation mapping (<code>/ \ | -</code>).
+            Real-time browser tool that turns images, video, and webcam feeds into pure 7-bit ASCII
+            art, with Sobel edge contours (<code>/ \ | -</code>), custom symbol presets, before/after
+            comparison, and PNG/TXT export.
           </p>
           <div class="project-tech">
             <span class="tech-chip">TypeScript</span>
@@ -254,7 +257,7 @@
           <ul class="skill-list">
             <li>Python &amp; TypeScript</li>
             <li>pandas &amp; NumPy</li>
-            <li>Web Scraping &amp; REST APIs</li>
+            <li>Web Scraping</li>
             <li>Git &amp; GitHub Workflows</li>
           </ul>
         </div>
@@ -279,6 +282,11 @@
           </ul>
         </div>
       </div>
+
+      <div class="skills-roadmap">
+        <span class="roadmap-label">Next on my roadmap:</span>
+        <span>Planning to learn <strong>Docker</strong>, <strong>Cloud platforms</strong>, and <strong>Kubernetes</strong> to deploy and scale ML and Python services.</span>
+      </div>
     </section>
 
     <section id="education">
@@ -293,8 +301,8 @@
           <div class="edu-period">Ongoing &middot; 3rd Year Undergraduate</div>
           <h3>SDU University</h3>
           <p class="edu-desc">
-            Coursework in Modern Regression Analysis (SDS 307), Data Wrangling, Exploratory Data
-            Analysis, and Machine Learning.
+            B.S. in <strong>Statistics and Data Science</strong>. Coursework in Modern Regression
+            Analysis (SDS 307), Data Wrangling, Exploratory Data Analysis, and Machine Learning.
           </p>
         </div>
 
@@ -304,6 +312,15 @@
           <p class="edu-desc">
             Practical training focused on clean Python architecture, backend fundamentals, and
             maintainable software development practices.
+          </p>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-period">Just Joined &middot; Hardware &amp; Robotics</div>
+          <h3>RoboticLab</h3>
+          <p class="edu-desc">
+            Recently joined the robotics lab to explore hardware engineering and begin hands-on
+            robotics training alongside my Data Science studies.
           </p>
         </div>
       </div>
