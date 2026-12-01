@@ -1,15 +1,112 @@
+/* Modern Web Guidance: Cross-document view transitions (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 :root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --ink: #18181b;
-  --muted: #52525b;
-  --subtle: #71717a;
-  --border: #e4e4e7;
-  --accent: #0f766e;
-  --accent-soft: #f0fdfa;
-  --accent-border: #ccfbf1;
+  /* Light & dark raw tokens */
+  --bg-light: #faf9f6;
+  --bg-dark: #111113;
+  --surface-light: #ffffff;
+  --surface-dark: #18181b;
+  --header-bg-light: rgba(250, 249, 246, 0.92);
+  --header-bg-dark: rgba(17, 17, 19, 0.92);
+  --ink-light: #18181b;
+  --ink-dark: #f4f4f5;
+  --muted-light: #52525b;
+  --muted-dark: #a1a1aa;
+  --subtle-light: #71717a;
+  --subtle-dark: #a1a1aa;
+  --border-light: #e4e4e7;
+  --border-dark: #27272a;
+  --border-hover-light: #a1a1aa;
+  --border-hover-dark: #52525b;
+  --accent-light: #0f766e;
+  --accent-dark: #2dd4bf;
+  --accent-soft-light: #f0fdfa;
+  --accent-soft-dark: #042f2e;
+  --accent-border-light: #ccfbf1;
+  --accent-border-dark: #115e59;
+  --btn-primary-bg-light: #18181b;
+  --btn-primary-bg-dark: #f4f4f5;
+  --btn-primary-fg-light: #ffffff;
+  --btn-primary-fg-dark: #111113;
+  --btn-primary-hover-light: #27272a;
+  --btn-primary-hover-dark: #e4e4e7;
+  --scrollbar-track-light: #f1f1f1;
+  --scrollbar-track-dark: #18181b;
+  --scrollbar-thumb-light: #71717a;
+  --scrollbar-thumb-dark: #52525b;
+
+  /* Default (light) + prefers-color-scheme fallback for older browsers */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --header-bg: var(--header-bg-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --subtle: var(--subtle-light);
+  --border: var(--border-light);
+  --border-hover: var(--border-hover-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --accent-border: var(--accent-border-light);
+  --btn-primary-bg: var(--btn-primary-bg-light);
+  --btn-primary-fg: var(--btn-primary-fg-light);
+  --btn-primary-hover: var(--btn-primary-hover-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
   --max-width: 860px;
   --radius: 10px;
+
+  /* MANDATORY: Adapt native browser UI (scrollbars, form controls, canvas) */
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --header-bg: var(--header-bg-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --subtle: var(--subtle-dark);
+    --border: var(--border-dark);
+    --border-hover: var(--border-hover-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-border: var(--accent-border-dark);
+    --btn-primary-bg: var(--btn-primary-bg-dark);
+    --btn-primary-fg: var(--btn-primary-fg-dark);
+    --btn-primary-hover: var(--btn-primary-hover-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+    --btn-primary-bg: light-dark(var(--btn-primary-bg-light), var(--btn-primary-bg-dark));
+    --btn-primary-fg: light-dark(var(--btn-primary-fg-light), var(--btn-primary-fg-dark));
+    --btn-primary-hover: light-dark(var(--btn-primary-hover-light), var(--btn-primary-hover-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
 }
 
 * {
@@ -18,8 +115,10 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -29,6 +128,15 @@ body {
   line-height: 1.65;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Modern typography wrapping (targeted to headings & body copy) */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, figcaption {
+  text-wrap: pretty;
 }
 
 a {
@@ -41,6 +149,12 @@ a:hover {
   text-decoration: underline;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -50,7 +164,7 @@ a:hover {
 /* Top navigation */
 .site-header {
   border-bottom: 1px solid var(--border);
-  background: rgba(250, 249, 246, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
@@ -138,6 +252,8 @@ h1 {
   border-radius: 7px;
   font-size: 0.9rem;
   font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
@@ -150,14 +266,14 @@ h1 {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary-bg);
 }
 
 .btn-primary:hover {
-  background: #27272a;
-  color: #ffffff;
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
 }
 
 /* Sections */
@@ -218,8 +334,8 @@ h3 {
 }
 
 .project-card:hover {
-  border-color: #a1a1aa;
-  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.04);
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
 }
 
 .project-meta {
@@ -396,18 +512,140 @@ h3 {
   margin-top: 20px;
 }
 
+.figure-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
 .figure-card img {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 6px;
+  background: #ffffff;
+  padding: 6px;
+}
+
+.figure-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 12px;
 }
 
 .figure-caption {
   font-size: 0.86rem;
   color: var(--subtle);
-  margin-top: 12px;
   line-height: 1.5;
+}
+
+.expand-btn {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  padding: 5px 11px;
+}
+
+/* Native <dialog> plot lightbox with Modern Web Guidance top-layer animation */
+dialog.plot-lightbox {
+  margin: auto;
+  max-width: min(94vw, 1180px);
+  max-height: 92vh;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.plot-lightbox {
+    transform: scale(0.95);
+  }
+}
+
+dialog.plot-lightbox[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.plot-lightbox[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.plot-lightbox[open] {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.plot-lightbox[open] {
+      transform: scale(0.95);
+    }
+  }
+}
+
+dialog.plot-lightbox::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.plot-lightbox[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  dialog.plot-lightbox[open]::backdrop {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.plot-lightbox,
+  dialog.plot-lightbox::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.lightbox-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+dialog.plot-lightbox img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 8px;
 }
 
 footer {
@@ -429,5 +667,9 @@ footer {
 
   .project-card {
     padding: 18px 18px;
+  }
+
+  .figure-footer {
+    flex-direction: column;
   }
 }

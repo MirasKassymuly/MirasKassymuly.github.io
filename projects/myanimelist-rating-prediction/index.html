@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>MyAnimeList Anime Rating Prediction — Miras Kassymuly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -141,13 +142,26 @@
       </p>
 
       <figure class="figure-card">
-        <img src="../../assets/plots/anime_actual_vs_predicted.png" alt="Scatter plot comparing actual MyAnimeList scores against Random Forest predicted scores on the 1-10 rating scale" />
-        <figcaption class="figure-caption">
-          <strong>Figure 1.</strong> Actual vs. predicted MyAnimeList user rating scores (1&ndash;10
-          rating points) on the 15% holdout test set using the tuned Random Forest Regressor
-          (R&sup2; = 0.7189, RMSE = 0.3230 rating points). The dashed red line marks perfect predictions.
-        </figcaption>
+        <button type="button" class="figure-trigger" data-open-lightbox="plotLightbox" aria-label="Expand Figure 1 in full-size dialog">
+          <img src="../../assets/plots/anime_actual_vs_predicted.png" alt="Scatter plot comparing actual MyAnimeList scores against Random Forest predicted scores on the 1-10 rating scale" />
+        </button>
+        <div class="figure-footer">
+          <figcaption class="figure-caption">
+            <strong>Figure 1.</strong> Actual vs. predicted MyAnimeList user rating scores (1&ndash;10
+            rating points) on the 15% holdout test set using the tuned Random Forest Regressor
+            (R&sup2; = 0.7189, RMSE = 0.3230 rating points). The dashed red line marks perfect predictions.
+          </figcaption>
+          <button type="button" class="btn expand-btn" data-open-lightbox="plotLightbox">Expand plot</button>
+        </div>
       </figure>
+
+      <dialog id="plotLightbox" class="plot-lightbox" closedby="any" aria-labelledby="lightboxTitle">
+        <div class="lightbox-bar">
+          <span id="lightboxTitle" class="lightbox-title">Figure 1 &mdash; Actual vs. Predicted MyAnimeList Scores (1&ndash;10 scale)</span>
+          <form method="dialog"><button type="submit" class="btn expand-btn">Close</button></form>
+        </div>
+        <img src="../../assets/plots/anime_actual_vs_predicted.png" alt="Full-size scatter plot comparing actual MyAnimeList scores against Random Forest predicted scores" />
+      </dialog>
     </div>
 
     <div class="report-block">
@@ -167,5 +181,6 @@
       <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
     </div>
   </footer>
+  <script src="../../assets/lightbox.js" defer></script>
 </body>
 </html>

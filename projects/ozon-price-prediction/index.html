@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>OZON Electronics Marketplace Price Prediction — Miras Kassymuly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -137,13 +138,26 @@
       </p>
 
       <figure class="figure-card">
-        <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Side-by-side plot of CatBoost actual versus predicted tablet prices in millions of KZT and top-15 feature importances" />
-        <figcaption class="figure-caption">
-          <strong>Figure 1.</strong> Left: Actual vs. predicted tablet retail prices on the 15% holdout
-          test set (in millions of Kazakhstani Tenge, 1e6 KZT; CatBoost R&sup2; = 0.7397, log-RMSE =
-          0.4031). Right: Top 15 hardware and seller feature importances in the CatBoost model.
-        </figcaption>
+        <button type="button" class="figure-trigger" data-open-lightbox="plotLightbox" aria-label="Expand Figure 1 in full-size dialog">
+          <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Side-by-side plot of CatBoost actual versus predicted tablet prices in millions of KZT and top-15 feature importances" />
+        </button>
+        <div class="figure-footer">
+          <figcaption class="figure-caption">
+            <strong>Figure 1.</strong> Left: Actual vs. predicted tablet retail prices on the 15% holdout
+            test set (in millions of Kazakhstani Tenge, 1e6 KZT; CatBoost R&sup2; = 0.7397, log-RMSE =
+            0.4031). Right: Top 15 hardware and seller feature importances in the CatBoost model.
+          </figcaption>
+          <button type="button" class="btn expand-btn" data-open-lightbox="plotLightbox">Expand plot</button>
+        </div>
       </figure>
+
+      <dialog id="plotLightbox" class="plot-lightbox" closedby="any" aria-labelledby="lightboxTitle">
+        <div class="lightbox-bar">
+          <span id="lightboxTitle" class="lightbox-title">Figure 1 &mdash; CatBoost Tablet Price Predictions (1e6 KZT) &amp; Top-15 Feature Importances</span>
+          <form method="dialog"><button type="submit" class="btn expand-btn">Close</button></form>
+        </div>
+        <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Full-size side-by-side plot of CatBoost actual versus predicted tablet prices and top-15 feature importances" />
+      </dialog>
     </div>
 
     <div class="report-block">
@@ -163,5 +177,6 @@
       <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
     </div>
   </footer>
+  <script src="../../assets/lightbox.js" defer></script>
 </body>
 </html>

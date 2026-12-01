@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>CoinMarketCap Cryptocurrency Market Analysis — Miras Kassymuly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -121,13 +122,26 @@
       </p>
 
       <figure class="figure-card">
-        <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale) across 3,564 cryptocurrencies" />
-        <figcaption class="figure-caption">
-          <strong>Figure 1.</strong> Relationship between market capitalization (USD, log scale) and
-          24-hour trading volume (USD, log scale) across 3,564 cleaned cryptocurrencies from
-          CoinMarketCap (Pearson r = 0.631).
-        </figcaption>
+        <button type="button" class="figure-trigger" data-open-lightbox="plotLightbox" aria-label="Expand Figure 1 in full-size dialog">
+          <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale) across 3,564 cryptocurrencies" />
+        </button>
+        <div class="figure-footer">
+          <figcaption class="figure-caption">
+            <strong>Figure 1.</strong> Relationship between market capitalization (USD, log scale) and
+            24-hour trading volume (USD, log scale) across 3,564 cleaned cryptocurrencies from
+            CoinMarketCap (Pearson r = 0.631).
+          </figcaption>
+          <button type="button" class="btn expand-btn" data-open-lightbox="plotLightbox">Expand plot</button>
+        </div>
       </figure>
+
+      <dialog id="plotLightbox" class="plot-lightbox" closedby="any" aria-labelledby="lightboxTitle">
+        <div class="lightbox-bar">
+          <span id="lightboxTitle" class="lightbox-title">Figure 1 &mdash; Market Cap vs. 24h Trading Volume (USD, log scale)</span>
+          <form method="dialog"><button type="submit" class="btn expand-btn">Close</button></form>
+        </div>
+        <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Full-size scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale)" />
+      </dialog>
     </div>
 
     <div class="report-block">
@@ -146,5 +160,6 @@
       <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
     </div>
   </footer>
+  <script src="../../assets/lightbox.js" defer></script>
 </body>
 </html>
