@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miras Kassymuly — Data Science Portfolio</title>
+  <meta name="description" content="Data Science portfolio of Miras Kassymuly, 3rd-year student at SDU. Projects in data wrangling, feature engineering, exploratory analysis, and predictive modeling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Miras Kassymuly</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Data Science Portfolio</div>
+      <h1>Miras Kassymuly</h1>
+      <p class="hero-intro">
+        I am a 3rd-year undergraduate student at SDU focused on data analysis, feature engineering,
+        and statistical regression modeling. I enjoy turning messy real-world datasets from APIs and
+        online marketplaces into clean analytical pipelines and interpretable predictive models.
+        Currently, I am also deepening my software engineering foundation through a Python Development
+        course supported by Tech Orda.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        <a class="btn" href="mailto:miraskasym27@gmail.com">Email Me</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">statsmodels</span>
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">CatBoost</span>
+        <span class="skill-tag">Matplotlib &amp; Seaborn</span>
+        <span class="skill-tag">Feature Engineering</span>
+        <span class="skill-tag">Regression Analysis</span>
+        <span class="skill-tag">Web Scraping &amp; APIs</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="project-type">Exploratory Analysis &amp; Correlations</span>
+            <span class="project-metric">3,564 cryptocurrencies &middot; r = 0.631</span>
+          </div>
+          <h3><a href="projects/coinmarketcap-analysis/index.html">CoinMarketCap Cryptocurrency Market Analysis</a></h3>
+          <p class="project-summary">
+            Analyzed 3,564 cleaned cryptocurrency assets scraped from the CoinMarketCap API to evaluate category dominance, trading liquidity, and the relationship between market capitalization and 24-hour volume.
+          </p>
+          <div class="project-links">
+            <a href="projects/coinmarketcap-analysis/index.html">Read full case study &rarr;</a>
+            <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/coinmarketcap-analysis/coinmarketcap_analysis.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a>
+            <a href="https://github.com/MirasKassymuly/scrpproject" target="_blank" rel="noopener noreferrer">Source Repo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="project-type">Feature Engineering &amp; Regression</span>
+            <span class="project-metric">10,142 titles &middot; Random Forest R&sup2; = 0.72</span>
+          </div>
+          <h3><a href="projects/myanimelist-rating-prediction/index.html">MyAnimeList Anime Rating Prediction</a></h3>
+          <p class="project-summary">
+            Built the feature engineering pipeline and evaluated Ridge Regression against Random Forest on 10,142 MyAnimeList titles to predict user ratings from audience engagement and review sentiment.
+          </p>
+          <div class="project-links">
+            <a href="projects/myanimelist-rating-prediction/index.html">Read full case study &rarr;</a>
+            <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/myanimelist-rating-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">Feature Eng. Notebook</a>
+            <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/myanimelist-rating-prediction/rating_prediction_ml.ipynb" target="_blank" rel="noopener noreferrer">ML Notebook</a>
+            <a href="https://www.kaggle.com/datasets/ff41573d584333ce8c35f668962af33923bf82d4fc5383b1f3c3e458042e56ae" target="_blank" rel="noopener noreferrer">Kaggle Data</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="project-type">Marketplace Pricing &amp; Gradient Boosting</span>
+            <span class="project-metric">16,311 listings &middot; CatBoost R&sup2; = 0.74</span>
+          </div>
+          <h3><a href="projects/ozon-price-prediction/index.html">OZON Electronics Marketplace Price Prediction</a></h3>
+          <p class="project-summary">
+            Engineered hardware, screen-resolution, and discount features across 16,311 OZON electronics listings and compared Ridge Regression with CatBoost to predict prices purely from product specifications.
+          </p>
+          <div class="project-links">
+            <a href="projects/ozon-price-prediction/index.html">Read full case study &rarr;</a>
+            <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/ozon-price-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">Feature Eng. Notebook</a>
+            <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/ozon-price-prediction/price_prediction_catboost.ipynb" target="_blank" rel="noopener noreferrer">Modeling Notebook</a>
+            <a href="https://github.com/Raibek885/OZON-parsing-analys/tree/main/data/cleaned" target="_blank" rel="noopener noreferrer">Cleaned Data</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education &amp; Training</h2>
+      <div class="edu-list">
+        <div class="edu-card">
+          <div class="edu-period">Ongoing &middot; 3rd Year Undergraduate</div>
+          <h3>SDU University</h3>
+          <p class="edu-desc">
+            Coursework in Modern Regression Analysis (SDS 307), Data Wrangling, Exploratory Data Analysis, and Machine Learning.
+          </p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-period">In Progress</div>
+          <h3>Tech Orda &mdash; Python Development</h3>
+          <p class="edu-desc">
+            Intensive practical training focused on clean Python architecture, backend fundamentals, and production-ready code practices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-row">
+        <div><strong>Email:</strong> <a href="mailto:miraskasym27@gmail.com">miraskasym27@gmail.com</a></div>
+        <div><strong>GitHub:</strong> <a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">github.com/MirasKassymuly</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Miras Kassymuly &middot; Built for SDS 307: Modern Regression Analysis
+    </div>
+  </footer>
+</body>
+</html>

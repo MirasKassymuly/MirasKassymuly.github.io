@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OZON Electronics Marketplace Price Prediction — Miras Kassymuly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">Miras Kassymuly</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../../index.html#projects">&larr; All Projects</a></li>
+          <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="project-header">
+      <a class="back-link" href="../../index.html">&larr; Back to Portfolio</a>
+      <div class="eyebrow">Project 3 &middot; E-Commerce Price Modeling</div>
+      <h1>OZON Electronics Marketplace Price Prediction</h1>
+      <p class="hero-intro">
+        Multi-category feature engineering and gradient-boosted price modeling across 16,311 laptop,
+        smartphone, and tablet listings scraped from the OZON marketplace.
+      </p>
+
+      <div class="team-box">
+        <strong>Teammates &amp; My Role:</strong> Team project completed with Kanatov Raibek
+        (<code>Raibek885</code>), <code>Arab88</code>, and <code>SherkhanSD</code>.
+        <strong>My contribution (Pull Request #1):</strong> Built the feature engineering pipeline
+        (<code>feature_engineering/feat_eng.ipynb</code>) for all three product categories&mdash;missing-value
+        diagnostics, dropping ultra-sparse attributes (75&ndash;98% missing), median/categorical imputation,
+        regular-expression parsing of screen resolutions (<code>res_w</code>, <code>res_h</code>,
+        <code>pixel_count</code>), and engineering pricing and hardware ratios (<code>discount_pct</code>,
+        <code>ram_per_core</code>, <code>cpu_power_proxy</code>, <code>memory_per_price</code>).
+      </div>
+
+      <div class="resource-bar">
+        <a class="btn btn-primary" href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/ozon-price-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">My Feature Eng. Notebook</a>
+        <a class="btn" href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/ozon-price-prediction/price_prediction_catboost.ipynb" target="_blank" rel="noopener noreferrer">CatBoost Modeling Notebook</a>
+        <a class="btn" href="https://github.com/Raibek885/OZON-parsing-analys" target="_blank" rel="noopener noreferrer">Original GitHub Repo</a>
+        <a class="btn" href="https://github.com/Raibek885/OZON-parsing-analys/tree/main/data/cleaned" target="_blank" rel="noopener noreferrer">Cleaned CSV Datasets</a>
+      </div>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">1. Question</div>
+      <h2>Can hardware specifications alone predict electronics prices on OZON?</h2>
+      <p>
+        Online electronics listings vary wildly in price depending on brand, hardware tier, and seller.
+        We wanted to test how accurately machine learning models can estimate a device's retail price
+        (in Kazakhstani Tenge, KZT) using only genuine product specifications and seller metadata&mdash;after
+        strictly excluding price-leaking fields such as original list price or installment payments&mdash;and
+        identify which hardware attributes drive pricing most strongly.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">2. Data</div>
+      <h2>OZON Marketplace Product Listings</h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">16,311</div>
+          <div class="stat-label">Total product listings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3 categories</div>
+          <div class="stat-label">5,376 laptops &middot; 5,382 phones &middot; 5,553 tablets</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">33&ndash;39 cols</div>
+          <div class="stat-label">Hardware, rating &amp; seller fields</div>
+        </div>
+      </div>
+      <p>
+        Data was collected from OZON's internal product Application Programming Interface (API) and
+        versioned in the <a href="https://github.com/Raibek885/OZON-parsing-analys/tree/main/data/cleaned" target="_blank" rel="noopener noreferrer">repository's cleaned data folder</a>.
+        Each row represents one individual product listing with retail price (KZT), hardware specs
+        (screen diagonal in inches, resolution width/height in pixels, processor frequency in GHz,
+        core count, Random Access Memory in GB, internal storage, battery capacity, weight), operating
+        system, and seller rating/review counts.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">3. Method</div>
+      <h2>Log-Target Ridge Regression vs. CatBoost Gradient Boosting</h2>
+      <p>
+        Because electronics prices are strongly right-skewed (with flagship devices costing many times
+        more than budget models), we predicted <code>log(1 + price)</code> and converted predictions back
+        to KZT for evaluation. We removed redundant collinear features using Variance Inflation Factor
+        (VIF) diagnostics and explicitly dropped target-leaking price columns (<code>price_old</code>,
+        <code>price_installment</code>) so models relied strictly on hardware and seller attributes.
+      </p>
+      <p>
+        We compared a 5-fold cross-validated <strong>Ridge Regression</strong> baseline (linear model
+        with L2 regularization and one-hot encoding) against <strong>CatBoost Regressor</strong>
+        (gradient-boosted decision trees with native support for high-cardinality categorical features
+        such as operating system, processor brand, and device type, plus early stopping to prevent
+        overfitting).
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">4. Main Result</div>
+      <h2>CatBoost Substantially Outperforms Linear Regression on Hardware Pricing</h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">0.7397</div>
+          <div class="stat-label">Tablets: CatBoost Test R&sup2; (vs. 0.3774 Ridge)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.4031</div>
+          <div class="stat-label">Tablets: CatBoost Log-RMSE</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.5415</div>
+          <div class="stat-label">Laptops: CatBoost Test R&sup2; (vs. 0.4430 Ridge)</div>
+        </div>
+      </div>
+      <p>
+        Once price-leaking columns were removed, <strong>CatBoost outperformed Ridge Regression</strong>
+        across hardware categories: on tablets, CatBoost nearly doubled explanatory power from
+        <strong>R&sup2; = 0.3774</strong> (Ridge) to <strong>R&sup2; = 0.7397</strong> (log-scale RMSE
+        = 0.4031), and on laptops it improved test R&sup2; from <strong>0.4430</strong> to
+        <strong>0.5415</strong> (log-scale RMSE = 0.3776). Feature importance analysis shows that
+        screen diagonal, processor frequency, operating system, internal storage, and seller rating are
+        the strongest drivers of tablet prices.
+      </p>
+
+      <figure class="figure-card">
+        <img src="../../assets/plots/ozon_catboost_tablets.png" alt="Side-by-side plot of CatBoost actual versus predicted tablet prices in millions of KZT and top-15 feature importances" />
+        <figcaption class="figure-caption">
+          <strong>Figure 1.</strong> Left: Actual vs. predicted tablet retail prices on the 15% holdout
+          test set (in millions of Kazakhstani Tenge, 1e6 KZT; CatBoost R&sup2; = 0.7397, log-RMSE =
+          0.4031). Right: Top 15 hardware and seller feature importances in the CatBoost model.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">5. What I Learned</div>
+      <h2>Key Takeaway</h2>
+      <p>
+        Removing target-leaking features like old price and installment price is critical for honest
+        evaluation&mdash;otherwise models appear deceptively accurate without learning true product
+        value. In addition, gradient boosting with native categorical handling (CatBoost) is far better
+        suited to heterogeneous e-commerce specifications than standard linear models.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

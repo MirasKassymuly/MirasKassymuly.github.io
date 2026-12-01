@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyAnimeList Anime Rating Prediction — Miras Kassymuly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">Miras Kassymuly</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../../index.html#projects">&larr; All Projects</a></li>
+          <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="project-header">
+      <a class="back-link" href="../../index.html">&larr; Back to Portfolio</a>
+      <div class="eyebrow">Project 2 &middot; Feature Engineering &amp; Regression</div>
+      <h1>MyAnimeList Anime Rating Prediction</h1>
+      <p class="hero-intro">
+        End-to-end data wrangling, feature engineering, multicollinearity diagnostics, and regression
+        modeling to predict user ratings across 10,142 anime titles.
+      </p>
+
+      <div class="team-box">
+        <strong>Teammates &amp; My Role:</strong> Data Wrangling final team project with Kanatov Raibek
+        (<code>Raibek885</code>), <code>tarochiquewlove</code>, and <code>vinnyg110</code>.
+        <strong>My contribution (Pull Request #2):</strong> Built the feature engineering notebook
+        (<code>feature_eng.ipynb</code>)&mdash;normalized 5,715 missing release-season values, imputed
+        missing studio/duration/episode fields, removed sparse metadata columns, engineered community
+        engagement ratios (total reviews, favorites-to-members rate, and sentiment shares), and exported
+        the clean modeling dataset.
+      </div>
+
+      <div class="resource-bar">
+        <a class="btn btn-primary" href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/myanimelist-rating-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">My Feature Eng. Notebook</a>
+        <a class="btn" href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/myanimelist-rating-prediction/rating_prediction_ml.ipynb" target="_blank" rel="noopener noreferrer">ML Modeling Notebook</a>
+        <a class="btn" href="https://github.com/Raibek885/full-flow" target="_blank" rel="noopener noreferrer">Original GitHub Repo</a>
+        <a class="btn" href="https://www.kaggle.com/datasets/ff41573d584333ce8c35f668962af33923bf82d4fc5383b1f3c3e458042e56ae" target="_blank" rel="noopener noreferrer">Kaggle Dataset</a>
+      </div>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">1. Question</div>
+      <h2>How accurately can audience engagement and production attributes predict an anime's rating?</h2>
+      <p>
+        On MyAnimeList, users rate anime titles on a 1-to-10 scale. We wanted to find out how well
+        measurable audience behavior (how many users watch, favorite, and review a show) combined with
+        production details (studio, show format, episode count, and source material) predicts the final
+        community rating&mdash;and whether a non-linear tree ensemble outperforms a linear regression model.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">2. Data</div>
+      <h2>MyAnimeList Catalog &amp; Community Metrics</h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">10,142</div>
+          <div class="stat-label">Rows (anime titles)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">31</div>
+          <div class="stat-label">Cleaned &amp; engineered variables</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1&ndash;10 scale</div>
+          <div class="stat-label">Target: user rating score</div>
+        </div>
+      </div>
+      <p>
+        The raw dataset was scraped from MyAnimeList and published on
+        <a href="https://www.kaggle.com/datasets/ff41573d584333ce8c35f668962af33923bf82d4fc5383b1f3c3e458042e56ae" target="_blank" rel="noopener noreferrer">Kaggle</a>
+        (the modeling-ready file <code>feature_engineered_anime_alt.csv</code> is also stored in the
+        project repository). Each row represents one unique anime title with numeric engagement counts
+        (<code>people_scored</code>, <code>members</code>, <code>favorites</code>, <code>popularity</code>,
+        review sentiment counts), runtime attributes (<code>episodes</code>, <code>duration_min</code>),
+        and categorical metadata (<code>season</code>, <code>studio</code>, <code>show_type</code>,
+        <code>status</code>, <code>source</code>).
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">3. Method</div>
+      <h2>Multicollinearity Diagnostics, Ridge Regression &amp; Random Forest</h2>
+      <p>
+        Before fitting any model, we measured Variance Inflation Factor (VIF, a diagnostic for
+        redundant correlated predictors) on all numeric variables. Several derived columns had infinite
+        or extreme collinearity (such as <code>sentiment_balance</code>, <code>recommended</code>,
+        <code>members</code>, and <code>reviews</code>) and were removed so every remaining predictor
+        had VIF &lt; 8.5. We also grouped fine-grained source labels into cleaner categories (such as
+        manga, book/novel, game, and original) and used an 85% / 15% train-test split.
+      </p>
+      <p>
+        We compared two models using randomized cross-validation search:
+        <strong>Ridge Regression</strong> (a linear regression model with L2 regularization to stabilize
+        coefficients across correlated features) as an interpretable baseline, and
+        <strong>Random Forest Regressor</strong> (an ensemble of 463 decision trees) to capture
+        non-linear thresholds and interactions between popularity, favorites rate, and show format.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">4. Main Result</div>
+      <h2>Random Forest Explains 72% of Rating Variance (RMSE = 0.32 Points)</h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">0.7189</div>
+          <div class="stat-label">Random Forest Test R&sup2;</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.3230 pts</div>
+          <div class="stat-label">Random Forest Test RMSE</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.6294</div>
+          <div class="stat-label">Ridge Regression Test R&sup2;</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.3709 pts</div>
+          <div class="stat-label">Ridge Regression Test RMSE</div>
+        </div>
+      </div>
+      <p>
+        On the 15% holdout test set, the tuned Random Forest model achieved a coefficient of
+        determination of <strong>R&sup2; = 0.7189</strong> and a Root Mean Squared Error (RMSE) of
+        <strong>0.3230 rating points</strong> on the 1&ndash;10 scale, clearly outperforming Ridge
+        Regression (<strong>R&sup2; = 0.6294</strong>, <strong>RMSE = 0.3709</strong>). Predictions
+        closely follow the diagonal across typical ratings (6.0&ndash;8.5), with slightly wider spread
+        on rare top-rated outliers above 8.5.
+      </p>
+
+      <figure class="figure-card">
+        <img src="../../assets/plots/anime_actual_vs_predicted.png" alt="Scatter plot comparing actual MyAnimeList scores against Random Forest predicted scores on the 1-10 rating scale" />
+        <figcaption class="figure-caption">
+          <strong>Figure 1.</strong> Actual vs. predicted MyAnimeList user rating scores (1&ndash;10
+          rating points) on the 15% holdout test set using the tuned Random Forest Regressor
+          (R&sup2; = 0.7189, RMSE = 0.3230 rating points). The dashed red line marks perfect predictions.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">5. What I Learned</div>
+      <h2>Key Takeaway</h2>
+      <p>
+        Careful feature engineering (normalizing 5,715 missing seasons and creating ratio features like
+        favorites per member) and checking VIF before modeling made both linear and tree-based models
+        more stable. Benchmarking a regularized linear model against a Random Forest also showed how
+        much predictive accuracy comes from non-linear interactions in user engagement data.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

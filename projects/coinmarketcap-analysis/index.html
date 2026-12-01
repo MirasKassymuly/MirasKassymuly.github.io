@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinMarketCap Cryptocurrency Market Analysis — Miras Kassymuly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">Miras Kassymuly</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../../index.html#projects">&larr; All Projects</a></li>
+          <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="project-header">
+      <a class="back-link" href="../../index.html">&larr; Back to Portfolio</a>
+      <div class="eyebrow">Project 1 &middot; Exploratory Data Analysis</div>
+      <h1>CoinMarketCap Cryptocurrency Market Analysis</h1>
+      <p class="hero-intro">
+        Investigating market capitalization, 24-hour trading volume, category dominance, and liquidity
+        ratios across thousands of publicly listed cryptocurrencies.
+      </p>
+
+      <div class="team-box">
+        <strong>Teammates &amp; My Role:</strong> Team project completed with Almat and Yessenzhan
+        (Part 1: Application Programming Interface data collection), Daryn and Ismail (Part 2: data
+        cleaning), and Assel (co-author on Part 3). <strong>My contribution:</strong> Exploratory Data
+        Analysis, liquidity ratio analysis, correlation testing, category aggregations, and visual
+        reporting in Part 3.
+      </div>
+
+      <div class="resource-bar">
+        <a class="btn btn-primary" href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/coinmarketcap-analysis/coinmarketcap_analysis.ipynb" target="_blank" rel="noopener noreferrer">View Cleaned Notebook (.ipynb)</a>
+        <a class="btn" href="https://github.com/MirasKassymuly/scrpproject" target="_blank" rel="noopener noreferrer">Original GitHub Repo</a>
+        <a class="btn" href="https://coinmarketcap.com/" target="_blank" rel="noopener noreferrer">Data Source: CoinMarketCap API</a>
+      </div>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">1. Question</div>
+      <h2>What drives trading activity across cryptocurrency categories?</h2>
+      <p>
+        We set out to answer three practical questions about the cryptocurrency market: which
+        ecosystem categories have the most listed tokens, how strongly a cryptocurrency's total market
+        value (market capitalization) relates to its 24-hour trading volume, and whether higher-priced
+        tokens are more actively traded relative to their size.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">2. Data</div>
+      <h2>CoinMarketCap Listings Snapshot</h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">9,010 &rarr; 3,564</div>
+          <div class="stat-label">Raw rows &rarr; cleaned assets</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">19 &rarr; 20</div>
+          <div class="stat-label">Variables (with liquidity ratio)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1 row = 1 token</div>
+          <div class="stat-label">Unit of observation</div>
+        </div>
+      </div>
+      <p>
+        Data was collected from the public <a href="https://coinmarketcap.com/" target="_blank" rel="noopener noreferrer">CoinMarketCap listings API</a>
+        using multi-threaded requests and saved as <code>coinmarketcap_full.csv</code>. Each row
+        represents a single cryptocurrency asset with fields including name, ticker symbol, rank,
+        price in US dollars (USD), market capitalization (USD), 24-hour trading volume (USD),
+        circulating and maximum supply, and ecosystem tags.
+      </p>
+      <p>
+        After removing records with missing prices, duplicates, and logically invalid values (such as
+        non-positive prices or extreme outliers above $1,000,000 USD per token), 3,564 cryptocurrencies
+        remained for analysis.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">3. Method</div>
+      <h2>Log Scaling, Tag Aggregation &amp; Correlation Analysis</h2>
+      <p>
+        Cryptocurrency prices, market capitalizations, and trading volumes span more than ten orders of
+        magnitude. To prevent a handful of mega-cap assets (like Bitcoin) from distorting visualizations
+        and summary statistics, we applied a natural logarithm transformation (<code>log(1 + price)</code>)
+        and plotted relationships on log-log scales.
+      </p>
+      <p>
+        We engineered a <strong>liquidity ratio</strong> (24-hour trading volume divided by market
+        capitalization) to measure how actively each token is traded relative to its size, split
+        multi-label category tags into individual rows to compare ecosystems, and computed Pearson
+        correlation coefficients to test linear associations between price, market size, and volume.
+      </p>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">4. Main Result</div>
+      <h2>Market Size Tracks Volume Strongly, While Token Price Does Not Predict Liquidity</h2>
+      <p>
+        Market capitalization and 24-hour trading volume exhibit a clear positive correlation
+        (<strong>r = 0.631</strong>): larger projects consistently attract higher daily dollar trading
+        volume across the market. In contrast, a token's unit price in USD has virtually no linear
+        relationship with its liquidity ratio (<strong>r = &minus;0.001</strong>). By listing count,
+        broad blockchain ecosystems dominate the market&mdash;led by <code>ethereum-ecosystem</code>
+        (1,638 tokens), <code>bnb-chain-ecosystem</code> (1,364), and <code>defi</code> (1,096)&mdash;while
+        smaller high-turnover niches such as <code>fashion</code> and <code>pump-fun-ecosystem</code>
+        record the highest average liquidity ratios.
+      </p>
+
+      <figure class="figure-card">
+        <img src="../../assets/plots/crypto_market_cap_vs_volume.png" alt="Scatter plot of Market Cap in USD (log scale) versus 24-hour Trading Volume in USD (log scale) across 3,564 cryptocurrencies" />
+        <figcaption class="figure-caption">
+          <strong>Figure 1.</strong> Relationship between market capitalization (USD, log scale) and
+          24-hour trading volume (USD, log scale) across 3,564 cleaned cryptocurrencies from
+          CoinMarketCap (Pearson r = 0.631).
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="report-block">
+      <div class="report-label">5. What I Learned</div>
+      <h2>Key Takeaway</h2>
+      <p>
+        Raw financial data is heavily right-skewed and contains noisy extreme values that can completely
+        mislead standard averages and scatter plots. Applying strict validity filters and logarithmic
+        scaling before computing summaries was essential to uncover the true market structure.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="../../index.html">&larr; Back to Miras Kassymuly's Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
