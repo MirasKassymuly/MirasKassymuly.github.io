@@ -24,24 +24,20 @@
   <link rel="stylesheet" href="../../style.css" />
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="container-narrow nav-inner">
-      <a class="brand" href="../../index.html">
-        <span class="brand-mark" aria-hidden="true">MK</span>
-        <span class="brand-text">Miras Kassymuly</span>
-      </a>
-      <div class="nav-right">
-        <nav aria-label="Primary">
-          <ul class="nav-links">
-            <li><a href="../../index.html#projects">&larr; All Projects</a></li>
-            <li><a href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          </ul>
-        </nav>
-        <button type="button" class="theme-toggle" data-theme-toggle>
-          <span class="theme-when-light"><span class="sr-only">Switch to </span>Dark<span class="sr-only"> theme</span></span>
-          <span class="theme-when-dark"><span class="sr-only">Switch to </span>Light<span class="sr-only"> theme</span></span>
-        </button>
+  <header class="hud-bar">
+    <div class="container-narrow hud-inner">
+      <div class="hud-left">
+        <a class="hud-brand" href="../../index.html">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>MIRAS.OS // PRJ_03</span>
+        </a>
+        <span class="hud-stat" id="hud-clock">ALMATY, KZ_--:--:--</span>
+        <span class="hud-stat">FPS <strong id="hud-fps">--</strong></span>
+      </div>
+      <div class="hud-right">
+        <a class="hud-btn" href="../../index.html#projects">&larr; DECK</a>
+        <button type="button" class="hud-btn" id="toggle-crt" aria-pressed="false">CRT [OFF]</button>
+        <button type="button" class="hud-btn" id="toggle-bw" aria-pressed="false">B&amp;W [OFF]</button>
       </div>
     </div>
   </header>
@@ -195,6 +191,7 @@
     </div>
   </footer>
   <script src="../../assets/site.js" defer></script>
+  <script src="../../assets/hud.js" defer></script>
   <script src="../../assets/lightbox.js" defer></script>
 </body>
 </html>
