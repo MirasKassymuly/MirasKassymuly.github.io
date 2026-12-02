@@ -4,339 +4,271 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>Miras Kassymuly // Data Science HUD &amp; CLI Portfolio</title>
-  <meta name="description" content="Data Science portfolio of Miras Kassymuly, 3rd-year student at SDU. HUD telemetry dashboard and interactive CLI shell showcasing 3 data analysis and regression projects." />
+  <title>Miras Kassymuly — Data Science Portfolio</title>
+  <meta name="description" content="Data Science portfolio of Miras Kassymuly, 3rd-year student at SDU. Projects in data wrangling, feature engineering, exploratory analysis, and predictive modeling." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Live Telemetry HUD Bar (inspired by carterogunsola.com, herasymenkox.com, maferozi.vercel.app, arcmarumo.com, mitchivin.com) -->
-  <header class="hud-bar">
-    <div class="container hud-inner">
-      <div class="hud-left">
-        <a class="hud-brand" href="index.html">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>MIRAS.OS // v2.0</span>
-        </a>
-        <span class="hud-stat" id="hud-clock" aria-label="Local time in Almaty">ALMATY, KZ_--:--:--</span>
-        <span class="hud-stat">FPS <strong id="hud-fps">--</strong></span>
-        <span class="hud-stat">LCP <strong id="hud-lcp">--</strong></span>
-      </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
 
-      <div class="hud-right">
-        <nav aria-label="Primary">
-          <ul class="hud-nav">
-            <li><a href="#projects">PROJECTS</a></li>
-            <li><a href="#diagnostics">SKILLS</a></li>
-            <li><a href="#education">EDU</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-          </ul>
-        </nav>
-        <button type="button" class="hud-btn" id="toggle-cli" aria-pressed="false" title="Press D to switch between HUD and CLI">[D] CLI MODE</button>
-        <button type="button" class="hud-btn" id="toggle-crt" aria-pressed="false">CRT [OFF]</button>
-        <button type="button" class="hud-btn" id="toggle-bw" aria-pressed="false">B&amp;W [OFF]</button>
+  <header class="site-header">
+    <div class="nav-pill">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">MK</span>
+        <span>Miras Kassymuly</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-clock" aria-label="Local time in Almaty">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="nav-clock-time">Almaty --:--:--</span>
       </div>
     </div>
   </header>
 
-  <!-- Interactive Terminal Shell (press D or click [D] CLI MODE, or visit ?mode=cli) -->
-  <section class="container cli-shell" aria-label="Interactive portfolio terminal">
-    <div class="cli-titlebar">
-      <div class="cli-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-      <span>miras@sdu:~/portfolio &mdash; bash (press D or click [D] HUD MODE to return)</span>
-      <span>SDS_307</span>
-    </div>
-    <div class="cli-body" id="cli-output" aria-live="polite">
-      <div class="cli-line accent">MIRAS KASSYMULY :: DATA SCIENCE PORTFOLIO SHELL</div>
-      <div class="cli-line muted">Type "help" to list commands, "ls" to inspect the 3 projects, "open 1..3" to view a case study, "./do-not-run-me", or "/exit".</div>
-    </div>
-    <form class="cli-input-row" id="cli-form" autocomplete="off">
-      <label class="cli-prompt" for="cli-input">miras@sdu:~$</label>
-      <input class="cli-input" id="cli-input" type="text" placeholder="help | ls | open 1 | skills | ./do-not-run-me | /exit" spellcheck="false" />
-    </form>
-    <div class="cli-quickbar">
-      <button type="button" class="hud-btn" data-cli-cmd="whoami">whoami</button>
-      <button type="button" class="hud-btn" data-cli-cmd="ls">ls</button>
-      <button type="button" class="hud-btn" data-cli-cmd="skills">skills</button>
-      <button type="button" class="hud-btn" data-cli-cmd="education">education</button>
-      <button type="button" class="hud-btn" data-cli-cmd="contact">contact</button>
-      <button type="button" class="hud-btn" data-cli-cmd="./do-not-run-me">./do-not-run-me</button>
-      <button type="button" class="hud-btn" data-cli-cmd="/exit">/exit</button>
-    </div>
-  </section>
-
-  <!-- Default HUD Dashboard View -->
-  <main class="container hud-dashboard">
+  <main class="container">
     <section class="hero">
       <div class="hero-grid">
-        <div class="panel">
-          <div class="panel-head">
-            <span>MODULE // <strong>00_IDENTITY</strong></span>
-            <span>PRESS [D] FOR CLI &middot; [&larr;/&rarr;] DECK</span>
-          </div>
-          <div class="hero-main">
-            <div>
-              <div class="eyebrow">DATA SCIENCE &amp; REGRESSION PORTFOLIO</div>
-              <h1>Miras Kassymuly. Turning 30,000+ rows of scraped chaos into models that actually generalize.</h1>
-              <p class="hero-intro">
-                3rd-year undergraduate at SDU University focused on feature engineering, exploratory
-                data analysis, and statistical regression modeling. Currently expanding my software
-                engineering foundation in the Python Development program by Tech Orda.
-              </p>
-            </div>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">&gt; INSPECT_PROJECTS</a>
-              <a class="btn" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GITHUB</a>
-              <a class="btn" href="mailto:miraskasym27@gmail.com">EMAIL</a>
-            </div>
+        <div>
+          <div class="eyebrow">Data Science &amp; Regression Portfolio</div>
+          <h1>
+            <span class="reveal-line"><span>Turning messy</span></span>
+            <span class="reveal-line"><span>real-world data into</span></span>
+            <span class="reveal-line"><span><em>clear predictive models.</em></span></span>
+          </h1>
+          <p class="hero-intro">
+            I am <strong>Miras Kassymuly</strong>, a 3rd-year undergraduate at SDU University focused
+            on feature engineering, exploratory analysis, and statistical regression modeling.
+            Alongside university coursework, I am building software engineering depth in the
+            Python Development program by Tech Orda.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#projects">Explore Case Studies &darr;</a>
+            <a class="btn magnetic" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn magnetic" href="mailto:miraskasym27@gmail.com">miraskasym27@gmail.com</a>
           </div>
         </div>
 
-        <aside class="panel" aria-label="System telemetry summary">
-          <div class="panel-head">
-            <span>SYS_PROFILE</span>
-            <strong>ONLINE</strong>
+        <aside class="spot-card profile-card" data-tilt aria-label="Portfolio summary">
+          <div class="profile-top">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/239956608?v=4" alt="Miras Kassymuly GitHub avatar" width="58" height="58" />
+            <div>
+              <div class="profile-name">Miras Kassymuly</div>
+              <div class="profile-role">3rd-Year Student &middot; SDU University</div>
+            </div>
           </div>
-          <div class="sys-panel-body">
-            <div class="profile-row">
-              <img class="avatar" src="https://avatars.githubusercontent.com/u/239956608?v=4" alt="Miras Kassymuly GitHub avatar" width="54" height="54" />
-              <div>
-                <div style="font-weight: 600;">Miras Kassymuly</div>
-                <div class="mono" style="font-size: 0.76rem; color: var(--subtle);">SDU_UNIV :: YEAR_03</div>
-              </div>
-            </div>
 
-            <dl class="sys-kv">
-              <dt>COURSE</dt><dd>SDS 307 Regression</dd>
-              <dt>TRAINING</dt><dd>Tech Orda Python Dev</dd>
-              <dt>PRIMARY_STACK</dt><dd>Python / sklearn / CatBoost</dd>
-              <dt>AVAILABILITY</dt><dd class="ok">OPEN_FOR_INTERNSHIPS</dd>
-            </dl>
-
-            <div class="kpi-strip">
-              <div class="kpi-box">
-                <div class="kpi-num">03</div>
-                <div class="kpi-lbl">PROJECTS</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">30k+</div>
-                <div class="kpi-lbl">ROWS</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">0.74</div>
-                <div class="kpi-lbl">BEST R&sup2;</div>
-              </div>
+          <div class="snapshot-stats">
+            <div class="snap-item">
+              <div class="snap-num" data-count="3" data-decimals="0">3</div>
+              <div class="snap-label">Case studies</div>
             </div>
+            <div class="snap-item">
+              <div class="snap-num" data-count="30" data-decimals="0" data-suffix="k+">30k+</div>
+              <div class="snap-label">Rows analyzed</div>
+            </div>
+            <div class="snap-item">
+              <div class="snap-num" data-count="0.74" data-decimals="2">0.74</div>
+              <div class="snap-label">Best test R&sup2;</div>
+            </div>
+          </div>
+
+          <div class="profile-focus">
+            <span><strong>Core focus:</strong> Feature engineering &amp; regression</span>
+            <span><strong>Current training:</strong> Tech Orda Python Development</span>
           </div>
         </aside>
       </div>
     </section>
 
     <section id="projects">
-      <div class="section-bar">
-        <div class="section-title">
-          <span class="section-idx">01</span>
-          <h2>Project Deck</h2>
-        </div>
-        <div class="deck-controls">
-          <span>NAVIGATE:</span>
-          <button type="button" class="hud-btn" id="deck-prev" aria-label="Previous project">&larr;</button>
-          <span id="deck-status">01 / 03</span>
-          <button type="button" class="hud-btn" id="deck-next" aria-label="Next project">&rarr;</button>
-        </div>
+      <div class="section-head reveal">
+        <div class="section-eyebrow">01 &middot; Selected Work</div>
+        <h2>Data Science Case Studies</h2>
+        <p class="section-sub">Each project pairs cleaned, reproducible notebooks with documented datasets, modeling comparisons, and visual results.</p>
       </div>
 
-      <div class="projects-grid">
-        <!-- Project 1: OZON -->
-        <article class="project-card is-selected" data-project-url="projects/ozon-price-prediction/index.html">
-          <a class="project-thumb" href="projects/ozon-price-prediction/index.html" aria-label="Open OZON Electronics Price Prediction case study">
-            <img src="assets/plots/ozon_catboost_tablets.png" alt="CatBoost actual vs predicted tablet prices in KZT and top-15 feature importances" loading="lazy" />
-          </a>
+      <div class="projects-bento">
+        <!-- Featured Split Card: OZON -->
+        <article class="spot-card project-card featured reveal" data-tilt>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-id">PRJ_01 // MARKETPLACE</span>
-              <span class="project-kpi">CatBoost R&sup2; 0.74</span>
+              <span class="project-tag">Featured &middot; Marketplace Pricing</span>
+              <span class="project-kpi">CatBoost R&sup2; = 0.74</span>
             </div>
-            <h3><a href="projects/ozon-price-prediction/index.html">OZON Electronics Price Prediction</a></h3>
+            <h3><a href="projects/ozon-price-prediction/index.html">OZON Electronics Marketplace Price Prediction</a></h3>
             <p class="project-summary">
-              Engineered hardware, resolution, and discount features across 16,311 laptop,
-              smartphone, and tablet listings, then benchmarked Ridge vs. CatBoost after removing
-              price-leaking columns.
+              Engineered hardware, screen-resolution, and discount features across 16,311 laptop,
+              smartphone, and tablet listings scraped from OZON, then compared Ridge Regression
+              against CatBoost after strictly removing target-leaking price proxies.
             </p>
             <div class="tech-row">
-              <span class="tech-chip">16,311 rows</span>
+              <span class="tech-chip">16,311 listings</span>
               <span class="tech-chip">CatBoost</span>
               <span class="tech-chip">Ridge + VIF</span>
+              <span class="tech-chip">Feature Eng.</span>
             </div>
             <div class="project-links">
-              <a href="projects/ozon-price-prediction/index.html">&gt; CASE_STUDY</a>
-              <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/ozon-price-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">CODE</a>
-              <a href="https://github.com/Raibek885/OZON-parsing-analys/tree/main/data/cleaned" target="_blank" rel="noopener noreferrer">DATA</a>
+              <a href="projects/ozon-price-prediction/index.html">Read case study &rarr;</a>
+              <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/ozon-price-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a>
+              <a href="https://github.com/Raibek885/OZON-parsing-analys/tree/main/data/cleaned" target="_blank" rel="noopener noreferrer">Data</a>
             </div>
           </div>
+          <a class="project-thumb" href="projects/ozon-price-prediction/index.html" aria-label="View OZON Electronics Price Prediction case study">
+            <img src="assets/plots/ozon_catboost_tablets.png" alt="CatBoost actual vs predicted tablet prices in KZT and top-15 feature importances" loading="lazy" />
+          </a>
         </article>
 
-        <!-- Project 2: MyAnimeList -->
-        <article class="project-card" data-project-url="projects/myanimelist-rating-prediction/index.html">
-          <a class="project-thumb" href="projects/myanimelist-rating-prediction/index.html" aria-label="Open MyAnimeList Rating Prediction case study">
+        <!-- Card 2: MyAnimeList -->
+        <article class="spot-card project-card reveal" data-tilt>
+          <a class="project-thumb" href="projects/myanimelist-rating-prediction/index.html" aria-label="View MyAnimeList Rating Prediction case study">
             <img src="assets/plots/anime_actual_vs_predicted.png" alt="Random Forest actual vs predicted MyAnimeList ratings on the 1-10 scale" loading="lazy" />
           </a>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-id">PRJ_02 // REGRESSION</span>
-              <span class="project-kpi">RF R&sup2; 0.72</span>
+              <span class="project-tag">Feature Eng. &amp; Regression</span>
+              <span class="project-kpi">RF R&sup2; = 0.72</span>
             </div>
-            <h3><a href="projects/myanimelist-rating-prediction/index.html">MyAnimeList Rating Prediction</a></h3>
+            <h3><a href="projects/myanimelist-rating-prediction/index.html">MyAnimeList Anime Rating Prediction</a></h3>
             <p class="project-summary">
-              Normalized 5,715 missing seasons and engineered engagement ratios on 10,142 anime
-              titles; Random Forest cut test RMSE to 0.323 rating points vs. 0.371 for Ridge.
+              Normalized 5,715 missing seasons, engineered audience engagement ratios across 10,142
+              anime titles, and benchmarked Ridge Regression against Random Forest (RMSE = 0.32 pts).
             </p>
             <div class="tech-row">
-              <span class="tech-chip">10,142 rows</span>
+              <span class="tech-chip">10,142 titles</span>
               <span class="tech-chip">Random Forest</span>
-              <span class="tech-chip">VIF</span>
+              <span class="tech-chip">statsmodels VIF</span>
             </div>
             <div class="project-links">
-              <a href="projects/myanimelist-rating-prediction/index.html">&gt; CASE_STUDY</a>
-              <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/myanimelist-rating-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">CODE</a>
-              <a href="https://www.kaggle.com/datasets/ff41573d584333ce8c35f668962af33923bf82d4fc5383b1f3c3e458042e56ae" target="_blank" rel="noopener noreferrer">DATA</a>
+              <a href="projects/myanimelist-rating-prediction/index.html">Read case study &rarr;</a>
+              <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/myanimelist-rating-prediction/feature_engineering.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a>
+              <a href="https://www.kaggle.com/datasets/ff41573d584333ce8c35f668962af33923bf82d4fc5383b1f3c3e458042e56ae" target="_blank" rel="noopener noreferrer">Kaggle Data</a>
             </div>
           </div>
         </article>
 
-        <!-- Project 3: CoinMarketCap -->
-        <article class="project-card" data-project-url="projects/coinmarketcap-analysis/index.html">
-          <a class="project-thumb" href="projects/coinmarketcap-analysis/index.html" aria-label="Open CoinMarketCap Cryptocurrency Market Analysis case study">
+        <!-- Card 3: CoinMarketCap -->
+        <article class="spot-card project-card reveal" data-tilt>
+          <a class="project-thumb" href="projects/coinmarketcap-analysis/index.html" aria-label="View CoinMarketCap Cryptocurrency Market Analysis case study">
             <img src="assets/plots/crypto_market_cap_vs_volume.png" alt="Log-log scatter plot of cryptocurrency market cap versus 24-hour trading volume in USD" loading="lazy" />
           </a>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-id">PRJ_03 // EDA_API</span>
+              <span class="project-tag">Exploratory Analysis</span>
               <span class="project-kpi">r = 0.631</span>
             </div>
-            <h3><a href="projects/coinmarketcap-analysis/index.html">CoinMarketCap Market Analysis</a></h3>
+            <h3><a href="projects/coinmarketcap-analysis/index.html">CoinMarketCap Cryptocurrency Market Analysis</a></h3>
             <p class="project-summary">
-              Cleaned 9,010 raw API listings down to 3,564 valid tokens to quantify ecosystem
-              dominance, log-scaled market-cap-to-volume correlation, and category liquidity.
+              Cleaned 9,010 raw API listings down to 3,564 valid tokens to analyze ecosystem
+              dominance, log-scaled market-cap-to-volume correlation, and category liquidity ratios.
             </p>
             <div class="tech-row">
-              <span class="tech-chip">3,564 rows</span>
+              <span class="tech-chip">3,564 tokens</span>
               <span class="tech-chip">API Scraping</span>
               <span class="tech-chip">Seaborn</span>
             </div>
             <div class="project-links">
-              <a href="projects/coinmarketcap-analysis/index.html">&gt; CASE_STUDY</a>
-              <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/coinmarketcap-analysis/coinmarketcap_analysis.ipynb" target="_blank" rel="noopener noreferrer">CODE</a>
-              <a href="https://github.com/MirasKassymuly/scrpproject" target="_blank" rel="noopener noreferrer">REPO</a>
+              <a href="projects/coinmarketcap-analysis/index.html">Read case study &rarr;</a>
+              <a href="https://github.com/MirasKassymuly/MirasKassymuly.github.io/blob/main/projects/coinmarketcap-analysis/coinmarketcap_analysis.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a>
+              <a href="https://github.com/MirasKassymuly/scrpproject" target="_blank" rel="noopener noreferrer">Source Repo</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="diagnostics">
-      <div class="section-bar">
-        <div class="section-title">
-          <span class="section-idx">02</span>
-          <h2>Technical Stack</h2>
-        </div>
+    <section id="skills">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">02 &middot; Capabilities</div>
+        <h2>Technical Skills</h2>
+        <p class="section-sub">Tools and methods used across data collection, cleaning, statistical diagnostics, and predictive modeling.</p>
       </div>
 
-      <div class="diag-grid">
-        <div class="panel">
-          <div class="panel-head"><span>DOMAIN_01</span><strong>CORE_ENG</strong></div>
-          <div class="diag-body">
-            <ul class="skill-list">
-              <li>Python</li>
-              <li>pandas &amp; NumPy</li>
-              <li>Web Scraping &amp; REST APIs</li>
-              <li>Git &amp; GitHub Workflows</li>
-            </ul>
-          </div>
+      <div class="skills-groups">
+        <div class="spot-card skill-group reveal">
+          <div class="skill-group-title">Core &amp; Engineering</div>
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>pandas &amp; NumPy</li>
+            <li>Web Scraping &amp; REST APIs</li>
+            <li>Git &amp; GitHub Workflows</li>
+          </ul>
         </div>
 
-        <div class="panel">
-          <div class="panel-head"><span>DOMAIN_02</span><strong>MODELING_STATS</strong></div>
-          <div class="diag-body">
-            <ul class="skill-list">
-              <li>scikit-learn Pipelines</li>
-              <li>statsmodels (OLS, VIF)</li>
-              <li>Ridge, Random Forest, CatBoost</li>
-              <li>Cross-Validation &amp; Tuning</li>
-            </ul>
-          </div>
+        <div class="spot-card skill-group reveal">
+          <div class="skill-group-title">Modeling &amp; Statistics</div>
+          <ul class="skill-list">
+            <li>scikit-learn Pipelines</li>
+            <li>statsmodels (OLS, VIF)</li>
+            <li>Ridge, Random Forest, CatBoost</li>
+            <li>Cross-Validation &amp; Tuning</li>
+          </ul>
         </div>
 
-        <div class="panel">
-          <div class="panel-head"><span>DOMAIN_03</span><strong>DATA_VIZ</strong></div>
-          <div class="diag-body">
-            <ul class="skill-list">
-              <li>Feature Engineering</li>
-              <li>Exploratory Data Analysis</li>
-              <li>Matplotlib &amp; Seaborn</li>
-              <li>Reproducible Notebooks</li>
-            </ul>
-          </div>
+        <div class="spot-card skill-group reveal">
+          <div class="skill-group-title">Data &amp; Communication</div>
+          <ul class="skill-list">
+            <li>Feature Engineering</li>
+            <li>Exploratory Data Analysis</li>
+            <li>Matplotlib &amp; Seaborn</li>
+            <li>Reproducible Notebooks</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="education">
-      <div class="section-bar">
-        <div class="section-title">
-          <span class="section-idx">03</span>
-          <h2>Education &amp; Activity Log</h2>
-        </div>
+      <div class="section-head reveal">
+        <div class="section-eyebrow">03 &middot; Background</div>
+        <h2>Education &amp; Ongoing Training</h2>
       </div>
 
-      <div class="edu-grid">
-        <div class="panel">
-          <div class="panel-head"><span>EDUCATION &amp; TRAINING</span><strong>ACTIVE</strong></div>
-          <div class="diag-body" style="display: flex; flex-direction: column; gap: 16px;">
-            <div>
-              <div class="mono" style="font-size: 0.74rem; color: var(--accent);">ONGOING // 3RD YEAR UNDERGRADUATE</div>
-              <h3 style="margin-top: 4px;">SDU University</h3>
-              <p style="color: var(--muted); font-size: 0.9rem;">
-                Coursework in Modern Regression Analysis (SDS 307), Data Wrangling, Exploratory Data Analysis, and Machine Learning.
-              </p>
-            </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 14px;">
-              <div class="mono" style="font-size: 0.74rem; color: var(--accent);">IN PROGRESS // SPECIALIZED TRACK</div>
-              <h3 style="margin-top: 4px;">Tech Orda &mdash; Python Development</h3>
-              <p style="color: var(--muted); font-size: 0.9rem;">
-                Practical training in clean Python architecture, backend fundamentals, and maintainable code practices.
-              </p>
-            </div>
-          </div>
+      <div class="edu-list">
+        <div class="spot-card edu-card reveal">
+          <div class="edu-period">Ongoing &middot; 3rd Year Undergraduate</div>
+          <h3>SDU University</h3>
+          <p class="edu-desc">
+            Coursework in Modern Regression Analysis (SDS 307), Data Wrangling, Exploratory Data
+            Analysis, and Machine Learning.
+          </p>
         </div>
 
-        <div class="panel">
-          <div class="panel-head"><span>CHANGELOG // WHAT'S NEW</span><strong>RECENT</strong></div>
-          <div class="diag-body">
-            <ul class="log-list">
-              <li><span class="log-date">[2026-12]</span><span>Launched MIRAS.OS v2.0 HUD &amp; CLI portfolio for SDS 307.</span></li>
-              <li><span class="log-date">[2026-04]</span><span>Merged PR #1: multi-category feature engineering on 16,311 OZON listings.</span></li>
-              <li><span class="log-date">[2026-04]</span><span>Merged PR #2: MyAnimeList feature engineering pipeline (10,142 titles).</span></li>
-              <li><span class="log-date">[2025-12]</span><span>Published CoinMarketCap API scraping &amp; correlation study (3,564 tokens).</span></li>
-            </ul>
-          </div>
+        <div class="spot-card edu-card reveal">
+          <div class="edu-period">In Progress</div>
+          <h3>Tech Orda &mdash; Python Development</h3>
+          <p class="edu-desc">
+            Practical training focused on clean Python architecture, backend fundamentals, and
+            maintainable software development practices.
+          </p>
         </div>
       </div>
     </section>
 
     <section id="contact">
-      <div class="panel contact-panel">
+      <div class="spot-card contact-bar reveal">
         <div>
-          <div class="mono" style="font-size: 0.74rem; color: var(--accent); margin-bottom: 4px;">04 // CONTACT_UPLINK</div>
-          <h2>Get in touch</h2>
-          <p style="color: var(--muted); font-size: 0.92rem;">Open to data science internships, collaborative projects, and feedback.</p>
+          <div class="section-eyebrow">04 &middot; Contact</div>
+          <h2>Let's connect</h2>
+          <p class="section-sub">Open to data science internships, collaborative projects, and feedback on my work.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:miraskasym27@gmail.com">miraskasym27@gmail.com</a>
-          <a class="btn" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">github.com/MirasKassymuly</a>
+          <a class="btn btn-primary magnetic" href="mailto:miraskasym27@gmail.com">miraskasym27@gmail.com</a>
+          <a class="btn magnetic" href="https://github.com/MirasKassymuly" target="_blank" rel="noopener noreferrer">github.com/MirasKassymuly</a>
         </div>
       </div>
     </section>
@@ -344,11 +276,11 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>&copy; 2026 MIRAS KASSYMULY // SDU</span>
-      <span>SDS 307: MODERN REGRESSION ANALYSIS &middot; PRESS [D] FOR CLI</span>
+      <span>&copy; 2026 Miras Kassymuly</span>
+      <span>Built for SDS 307: Modern Regression Analysis</span>
     </div>
   </footer>
 
-  <script src="assets/hud.js" defer></script>
+  <script src="assets/motion.js" defer></script>
 </body>
 </html>
